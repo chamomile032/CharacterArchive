@@ -192,10 +192,10 @@ header .wrap{display:flex;align-items:center;gap:8px;height:84px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
 .tool{background:var(--card);border:1px solid var(--line);border-radius:99px;min-height:40px;padding:0 15px;font-size:14px;font-weight:600}
 .tool[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
-.dial{position:absolute;z-index:3;right:max(24px,calc(50vw - 592px));bottom:0;width:250px;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.dial{position:absolute;z-index:3;right:max(24px,calc(50vw - 592px));bottom:0;width:290px;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .dial svg{width:100%;height:auto;overflow:visible;display:block}
-.stem,.leaf{fill:none;stroke:var(--stem);stroke-linecap:round}.stem{stroke-width:1}.stem.main{stroke-width:2}.leaf{stroke-width:.9}
-.petal{fill:var(--petal);stroke:var(--petal-line);stroke-width:.3}.yolk{fill:var(--yolk)}.cup{fill:var(--stem)}
+.stem,.leaf{fill:none;stroke:var(--stem);stroke-linecap:round}.stem{stroke-width:1.1}.stem.main{stroke-width:1.5}.leaf{stroke-width:.8}
+.petal{fill:var(--petal);stroke:var(--petal-line);stroke-width:.3}.yolk{fill:var(--yolk)}
 .fl .face{opacity:.82;transition:opacity .2s}.fl.on .face{opacity:1}
 [data-theme=dark] .fl.on{filter:drop-shadow(0 0 5px rgb(255 226 150/.85))}
 .hero{position:relative;z-index:1;display:grid;grid-template-columns:236px minmax(0,360px);gap:34px;align-items:center;min-height:600px;padding-top:12px;padding-bottom:64px}
@@ -234,7 +234,7 @@ footer{padding:30px 0;color:var(--sub);font-size:14px}
 @media(min-width:1521px){[data-theme=dark] .art{-webkit-mask-image:linear-gradient(to right,transparent,#000 24%,#000 80%,transparent),linear-gradient(#000 74%,transparent);mask-image:linear-gradient(to right,transparent,#000 24%,#000 80%,transparent),linear-gradient(#000 74%,transparent)}}
 @media(max-width:980px){.art{opacity:.5}}
 @media(max-width:640px){.wrap{padding:0 18px}header .wrap{height:64px;gap:6px}.brand{font-size:18px;}header .links{gap:8px;margin-left:6px}header .links a{padding:0;border:0;background:none;border-radius:11px}header .links i{width:40px;height:40px;border-radius:11px}header .links span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tool{padding:0 11px;font-size:13px}
-.dial{width:auto;left:18px;right:18px;max-width:270px;margin:auto}
+.dial{width:auto;left:18px;right:18px;max-width:300px;margin:auto}
 .art{opacity:1;left:0;right:0;width:100%;height:auto;-webkit-mask-image:linear-gradient(#000 62%,transparent 97%);mask-image:linear-gradient(#000 62%,transparent 97%)}
 .hero{grid-template-columns:128px 1fr;gap:18px;min-height:0;padding-top:calc(100vw - 120px);padding-bottom:172px;align-items:end}.txt{min-height:170px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end}.hero h1{font-size:23px;margin-bottom:6px}.hero .line{font-size:14.5px;margin-bottom:14px}.go{min-height:44px;padding:0 20px}
 .grid{grid-template-columns:1fr 1fr;gap:26px 14px}.d{grid-template-columns:1fr;gap:20px;padding:18px}.d .cover{max-width:240px}.d h2{margin-right:0;font-size:25px}}
@@ -269,26 +269,24 @@ const pic=w=>`<img src="${esc(w.img)}" alt="${esc(w.title)} 표지" loading="laz
 let cur=-1,tag='전체',idle=0;
 const n=WORKS.length,dial=$('dial'),mod=i=>((i%n)+n)%n;
 WORKS.forEach(w=>{const i=new Image();i.src=w.img});
-/* ───── 캐모마일 두 줄기: 꽃 한 송이가 작품 하나 ───── */
-const GAP=15,FH=150,FW=n*GAP+10,rnd=i=>{const x=Math.sin(i*127.1+11.7)*43758.5;return x-Math.floor(x)};
+/* ───── 캐모마일: 줄기마다 3~4송이, 꽃 한 송이가 작품 하나 ───── */
+const PER=4,SP=70,FH=150,rnd=i=>{const x=Math.sin(i*127.1+11.7)*43758.5;return x-Math.floor(x)};
 dial.setAttribute('aria-valuemax',n);
-const half=Math.ceil(n/2),P=[[0,half],[half,n]].filter(([a,b])=>b>a).map(([a,b],k)=>({a,b,x:5+(a+b)/2*GAP+(k?-7:7),H:k?96:108,ang:0,v:0,ph:k*2.1,k:30+k*7}));
-const F=WORKS.map((w,i)=>{const p=P[i<half?0:1],m=(p.b-p.a-1)/2||1,o=(i-p.a-(p.b-p.a-1)/2)/m, /* o: 줄기 안에서 -1(왼쪽)~1(오른쪽) */
- h=p.H+12-Math.abs(o)**1.6*34-(i%2?17:0)+rnd(i+5)*7;
- return{p,x:5+(i+.5)*GAP+(rnd(i+40)-.5)*4,h,at:Math.max(20,h-30-Math.abs(o)*26),ph:rnd(i+9)*6.3,k:60+rnd(i+3)*50,a:0,v:0,up:0}});
-/* 봉오리: 장식용 */
-const BUD=P.flatMap((p,k)=>[-.8,-.34,.12,.5,.86].map((o,j)=>{const w=(p.b-p.a)/2*GAP,h=p.H-14-Math.abs(o)**1.6*30-(j%2?4:22);return{p,x:p.x+o*w,h,at:Math.max(18,h-24-Math.abs(o)*22),ph:j+k*3,k:70+j*6,a:0,v:0,up:0}}));
-P.forEach(p=>p.top=Math.max(...F.filter(f=>f.p===p).map(f=>Math.min(f.at,p.H*.8))));
-dial.innerHTML=`<svg viewBox="0 0 ${FW} ${FH}" aria-hidden="true">`+P.map(()=>'<path class="stem main"/><path class="leaf"/>').join('')+BUD.map(()=>'<path class="stem"/><g><ellipse class="petal" cx="-1.1" cy="-2.200" rx="1" ry="1.900" transform="rotate(-16)"/><ellipse class="petal" cx="1.1" cy="-2.200" rx="1" ry="1.900" transform="rotate(16)"/><ellipse class="petal" cy="-2.500" rx="1" ry="2"/><circle class="cup" r="1.700"/></g>').join('')+WORKS.map(()=>'<path class="stem"/>').join('')+WORKS.map((w,i)=>`<g class="fl"><g class="face">${Array.from({length:12},(_,k)=>`<ellipse class="petal" cx="0" cy="-4.700" rx="1.45" ry="3.200" transform="rotate(${k*30+rnd(i)*20})"/>`).join('')}<circle class="yolk" r="2.600"/></g></g>`).join('')+'</svg>';
-{const c=[...dial.firstChild.children];P.forEach((p,k)=>{p.stem=c[k*2];p.leaf=c[k*2+1]});const o=P.length*2,q=o+BUD.length*2;BUD.forEach((f,i)=>{f.stem=c[o+i*2];f.g=c[o+i*2+1]});F.forEach((f,i)=>{f.stem=c[q+i];f.g=c[q+n+i]})}
+const K=Math.ceil(n/PER),FW=K*SP,P=[],F=[];
+for(let k=0,i=0;k<K;k++){const m=Math.floor(n/K)+(k<n%K?1:0),H=[112,84,102,76][k%4],p={x:SP*(k+.5)+[3,-3,2,-2][k%4],H,lean:[-.07,.09,-.04,.1][k%4],ang:0,v:0,ph:k*1.7,k:30+rnd(k+60)*14};P.push(p);
+ const low=[[0],[0,24],[27,0,38],[36,0,19,44]][m-1],hs=k%2?[...low].reverse():low;
+ hs.forEach((d,j)=>{const dx=(j-(m-1)/2)*16,h=H-d*(H/112)**.5;F.push({p,dx,x:p.x+dx,h,at:d?Math.max(14,h-22-Math.abs(dx)*.55):H*.7,ph:rnd(i+9)*6.3,k:60+rnd(i+3)*50,a:0,v:0,up:0});i++});
+ p.top=H*.7}
+dial.innerHTML=`<svg viewBox="0 0 ${FW} ${FH}" aria-hidden="true">`+P.map(()=>'<path class="stem main"/><path class="leaf"/>').join('')+F.map(()=>'<path class="stem"/>').join('')+F.map((f,i)=>`<g class="fl"><g class="face">${Array.from({length:12},(_,k)=>`<ellipse class="petal" cx="0" cy="-4.700" rx="1.45" ry="3.200" transform="rotate(${k*30+rnd(i)*20})"/>`).join('')}<circle class="yolk" r="2.600"/></g></g>`).join('')+'</svg>';
+{const c=[...dial.firstChild.children],o=K*2;P.forEach((p,k)=>{p.stem=c[k*2];p.leaf=c[k*2+1]});F.forEach((f,i)=>{f.stem=c[o+i];f.g=c[o+n+i]})}
 /* 줄기가 휘면 높은 곳일수록 많이 움직임 */
-const bend=(p,dx,h)=>{const q=p.ang*(h/p.H);return[p.x+dx*Math.cos(q)+Math.sin(q*.8)*h,FH-h*Math.cos(q*.8)+dx*Math.sin(q)*.7]},xy=a=>a[0].toFixed(1)+' '+a[1].toFixed(1);
+const bend=(p,dx,h)=>{const q=(p.ang+p.lean)*(h/p.H);return[p.x+dx*Math.cos(q)+Math.sin(q*.8)*h,FH-h*Math.cos(q*.8)+dx*Math.sin(q)*.7]},xy=a=>a[0].toFixed(1)+' '+a[1].toFixed(1);
 function poseP(p){p.stem.setAttribute('d',`M${p.x} ${FH+2}Q${xy(bend(p,0,p.top*.55))} ${xy(bend(p,0,p.top))}`);
- p.leaf.setAttribute('d',[16,27,38,50].map((h,i)=>{const d=i%2?1:-1,[x,y]=bend(p,0,h);return`M${x.toFixed(1)} ${y.toFixed(1)}q${d*5} -1 ${d*11} -8m${-d*6} 5q${d*4} 1 ${d*8} 0m${-d*9} -2q${d} -4 ${d*2} -7`}).join(''))}
-function pose(f){const h=f.h+f.up*9,dx=f.x-f.p.x,[bx0,by0]=bend(f.p,dx,h),L=26,x=bx0+Math.sin(f.a)*L,y=by0+(1-Math.cos(f.a))*L,
- A=bend(f.p,0,Math.min(f.at,f.p.H*.8)),B=bend(f.p,dx*.82,f.at+(h-f.at)*.42);
+ p.leaf.setAttribute('d',[.2,.34,.47].map(z=>z*p.H).map((h,i)=>{const d=i%2?1:-1,[x,y]=bend(p,0,h);return`M${x.toFixed(1)} ${y.toFixed(1)}q${d*5} -1 ${d*11} -8m${-d*6} 5q${d*4} 1 ${d*8} 0m${-d*9} -2q${d} -4 ${d*2} -7`}).join(''))}
+function pose(f){const h=f.h+f.up*9,dx=f.dx,[bx0,by0]=bend(f.p,dx,h),L=26,x=bx0+Math.sin(f.a)*L,y=by0+(1-Math.cos(f.a))*L,
+ A=bend(f.p,0,f.at),B=bend(f.p,dx*.72,f.at+(h-f.at)*.5);
  f.stem.setAttribute('d',`M${xy(A)}Q${xy(B)} ${x.toFixed(1)} ${y.toFixed(1)}`);
- f.g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${((f.a+f.p.ang)*45+dx*.35).toFixed(1)}) scale(${(1+f.up*.7).toFixed(3)})`)}
+ f.g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${((f.a+f.p.ang)*45+dx*.8).toFixed(1)}) scale(${(1+f.up*.7).toFixed(3)})`)}
 function pick(i){if(i===cur)return;cur=i;idle=0;const w=WORKS[i];
  $('hc').innerHTML=pic(w);$('ht').textContent=w.title;$('hl').textContent=w.line;
  [$('hc'),$('ht')].forEach(e=>{e.classList.remove('tick');void e.offsetWidth;e.classList.add('tick')});
@@ -302,7 +300,6 @@ function frame(t){raf=0;const still=calm.matches,dt=Math.min(.033,(t-t0)/1000||.
   o.v+=(-o.k*o[key]-damp*o.v+air*amp)*dt;o[key]=Math.max(-.8,Math.min(.8,o[key]+o.v*dt))};
  P.forEach(p=>{if(!still)step(p,11,2.8);poseP(p)});
  F.forEach((f,i)=>{f.up+=((i===cur?1:0)-f.up)*(still?1:Math.min(1,dt*9));if(!still)step(f,17,3.6);pose(f)});
- BUD.forEach(f=>{if(!still)step(f,18,3.4);pose(f)});
  if(seen&&!still&&!document.hidden)raf=requestAnimationFrame(frame)}
 function wake(){if(!raf)raf=requestAnimationFrame(frame)}
 new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)wake()}).observe(topEl);

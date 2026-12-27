@@ -152,8 +152,8 @@ const RECS = [
 try{document.documentElement.dataset.theme=localStorage.getItem('mode')||'dark'}catch(e){}
 </script>
 <style>
-:root{--bg:#fbf9f6;--panel:#f1ece5;--card:#fbf9f6;--ink:#2e3740;--sub:#6a665f;--line:#d3c9bc;--accent:#47607a;--on:#fff;--petal:#fff;--petal-line:#b5aa9b;--yolk:#e0a02c}
-[data-theme=dark]{--bg:#050814;--panel:#0b1126;--card:#0e152d;--ink:#eef1fb;--sub:#a3add0;--line:#27325a;--accent:#f0c25e;--on:#1a1405;--petal:#f4f5ff;--petal-line:#8d97c4;--yolk:#f0b63f;color-scheme:dark}
+:root{--stem:#75895f;--bg:#fbf9f6;--panel:#f1ece5;--card:#fbf9f6;--ink:#2e3740;--sub:#6a665f;--line:#d3c9bc;--accent:#47607a;--on:#fff;--petal:#fff;--petal-line:#b5aa9b;--yolk:#e0a02c}
+[data-theme=dark]{--stem:#6d8a78;--bg:#050814;--panel:#0b1126;--card:#0e152d;--ink:#eef1fb;--sub:#a3add0;--line:#27325a;--accent:#f0c25e;--on:#1a1405;--petal:#f4f5ff;--petal-line:#8d97c4;--yolk:#f0b63f;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
@@ -161,7 +161,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--yolk);outline-offset:3px}
 .wrap{max-width:1240px;margin:auto;padding:0 28px}
 .top{position:relative;overflow:hidden;touch-action:pan-y}
-#wind{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .art{position:absolute;right:max(0px,calc(50vw - 760px));top:0;height:100%;aspect-ratio:1;background:var(--art) center/cover;
  -webkit-mask-image:linear-gradient(to right,transparent,#000 34%);mask-image:linear-gradient(to right,transparent,#000 34%)}
 [data-theme=dark] .art{background-image:var(--night);-webkit-mask-image:linear-gradient(to right,transparent,#000 24%),linear-gradient(#000 74%,transparent);mask-image:linear-gradient(to right,transparent,#000 24%),linear-gradient(#000 74%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
@@ -176,7 +175,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 html[data-theme=dark]{background:#050814}
 [data-theme=dark] .works{background:rgb(9 14 34/.62)}
 [data-theme=dark] .hero .cover{box-shadow:0 14px 40px rgb(0 0 0/.6)}
-[data-theme=dark] .dial svg{filter:drop-shadow(0 0 14px rgb(190 205 255/.38))}
+
 header{position:relative;z-index:2}
 header .wrap{display:flex;align-items:center;gap:8px;height:84px}
 .brand,.tool{white-space:nowrap}
@@ -193,11 +192,12 @@ header .wrap{display:flex;align-items:center;gap:8px;height:84px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
 .tool{background:var(--card);border:1px solid var(--line);border-radius:99px;min-height:40px;padding:0 15px;font-size:14px;font-weight:600}
 .tool[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
-.dial{position:absolute;z-index:3;right:max(24px,calc(50vw - 592px));bottom:22px;width:112px;height:112px;border-radius:50%;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
-.dial svg{width:100%;height:100%;overflow:visible;display:block;filter:drop-shadow(0 3px 8px rgb(46 55 64/.22))}
-.petal{fill:var(--petal);stroke:var(--petal-line);stroke-width:3;transform-origin:200px 200px;transition:transform .12s,fill .12s}
-.petal.on{fill:var(--yolk);transform:scale(1.12)}
-.dial text{text-anchor:middle;fill:#2e2410;font-weight:800;pointer-events:none}
+.dial{position:absolute;z-index:3;right:max(24px,calc(50vw - 592px));bottom:0;width:372px;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.dial svg{width:100%;height:auto;overflow:visible;display:block}
+.stem,.leaf{fill:none;stroke:var(--stem);stroke-linecap:round}.stem{stroke-width:1.7}.leaf{stroke-width:1.1}
+.petal{fill:var(--petal);stroke:var(--petal-line);stroke-width:.45}.yolk{fill:var(--yolk)}
+.fl .face{opacity:.82;transition:opacity .2s}.fl.on .face{opacity:1}
+[data-theme=dark] .fl.on .head{filter:drop-shadow(0 0 5px rgb(255 226 150/.85))}
 .hero{position:relative;z-index:1;display:grid;grid-template-columns:236px minmax(0,360px);gap:34px;align-items:center;min-height:600px;padding-top:12px;padding-bottom:64px}
 .cover{position:relative;display:block;width:100%;aspect-ratio:3/4;border:0;padding:0;border-radius:12px;overflow:hidden;background:#a39584}
 .cover img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .35s}
@@ -206,8 +206,6 @@ button.cover:hover img{transform:scale(1.03)}
 .cover.bad img{display:none}
 .tick{animation:tick .16s ease-out}
 @keyframes tick{from{transform:translateY(9px)}}
-.gust{animation:gust .75s cubic-bezier(.2,.7,.3,1);transform-origin:50% -30%}
-@keyframes gust{0%{transform:translateX(calc(var(--d)*-26px)) rotate(calc(var(--d)*-5deg));opacity:.25}35%{transform:translateX(calc(var(--d)*7px)) rotate(calc(var(--d)*2.6deg));opacity:1}65%{transform:rotate(calc(var(--d)*-1.2deg))}100%{transform:none}}
 .age{position:absolute;top:10px;left:10px;background:#a8382f;color:#fff;font-size:13px;font-weight:800;line-height:1;padding:6px 8px;border-radius:7px}
 .hero h1{font-size:clamp(30px,3.3vw,44px);line-height:1.2;letter-spacing:-.035em;font-weight:800;margin:0 0 14px;text-wrap:balance}
 .hero .line{font-size:18px;color:var(--sub);margin:0 0 26px}
@@ -236,9 +234,9 @@ footer{padding:30px 0;color:var(--sub);font-size:14px}
 @media(min-width:1521px){[data-theme=dark] .art{-webkit-mask-image:linear-gradient(to right,transparent,#000 24%,#000 80%,transparent),linear-gradient(#000 74%,transparent);mask-image:linear-gradient(to right,transparent,#000 24%,#000 80%,transparent),linear-gradient(#000 74%,transparent)}}
 @media(max-width:980px){.art{opacity:.5}}
 @media(max-width:640px){.wrap{padding:0 18px}header .wrap{height:64px;gap:6px}.brand{font-size:18px;}header .links{gap:8px;margin-left:6px}header .links a{padding:0;border:0;background:none;border-radius:11px}header .links i{width:40px;height:40px;border-radius:11px}header .links span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tool{padding:0 11px;font-size:13px}
-.dial{width:82px;height:82px;right:14px;bottom:auto;top:calc(100vw - 158px)}
+.dial{width:auto;left:18px;right:18px;max-width:372px;margin:auto}
 .art{opacity:1;left:0;right:0;width:100%;height:auto;-webkit-mask-image:linear-gradient(#000 62%,transparent 97%);mask-image:linear-gradient(#000 62%,transparent 97%)}
-.hero{grid-template-columns:128px 1fr;gap:18px;min-height:0;padding-top:calc(100vw - 120px);padding-bottom:40px;align-items:end}.txt{min-height:170px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end}.hero h1{font-size:23px;margin-bottom:6px}.hero .line{font-size:14.5px;margin-bottom:14px}.go{min-height:44px;padding:0 20px}
+.hero{grid-template-columns:128px 1fr;gap:18px;min-height:0;padding-top:calc(100vw - 120px);padding-bottom:158px;align-items:end}.txt{min-height:170px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end}.hero h1{font-size:23px;margin-bottom:6px}.hero .line{font-size:14.5px;margin-bottom:14px}.go{min-height:44px;padding:0 20px}
 .grid{grid-template-columns:1fr 1fr;gap:26px 14px}.d{grid-template-columns:1fr;gap:20px;padding:18px}.d .cover{max-width:240px}.d h2{margin-right:0;font-size:25px}}
 @media(max-width:385px){header .wrap{gap:4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -246,7 +244,7 @@ footer{padding:30px 0;color:var(--sub);font-size:14px}
 </head>
 <body>
 <div id="sky" aria-hidden="true"><canvas></canvas><canvas></canvas><canvas></canvas><i></i></div>
-<div class="top"><div class="art" aria-hidden="true"></div><canvas id="wind" aria-hidden="true"></canvas>
+<div class="top"><div class="art" aria-hidden="true"></div>
 <header><div class="wrap">
 <a class="brand" href="./">캐모마일</a>
 <nav class="links" aria-label="다른 곳에서 만나기"><a href="https://genit.ai/ko/users/d640a2b2-88cb-4011-ae84-7f1db9eafc38" target="_blank" rel="noopener" title="젠잇"><i><img src="https://genit.ai/favicon-512.png" alt="" onerror="this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7.5L7 21v-3.500H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z"/><path d="M12 7.500l1 2.500 2.500 1-2.500 1-1 2.500-1-2.500-2.500-1 2.500-1z"/></svg></i><span>젠잇</span></a><a href="https://kamille032.tistory.com/" target="_blank" rel="noopener" title="티스토리"><i><img src="https://www.tistory.com/favicon.ico" alt="" onerror="this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500h8.500"/><path d="M16.200 4.300a2.120 2.120 0 0 1 3 3L8 18.500l-4 1 1-4z"/><path d="M14 6.500l3 3"/></svg></i><span>티스토리</span></a><a href="https://open.kakao.com/o/sxfpWiki" target="_blank" rel="noopener" title="카카오 오픈채팅"><i><img src="https://open.kakao.com/favicon.ico" alt="" onerror="this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4c4 0 7 2.500 7 5.700s-3 5.700-7 5.700c-.7 0-1.400-.1-2-.2L4.500 17l.8-3.200C3.900 12.800 3 11.300 3 9.700 3 6.500 6 4 10 4z"/><path d="M19.300 10.500c1.100.9 1.700 2.100 1.700 3.500 0 1.500-.7 2.800-1.900 3.700l.6 2.800-3-1.500c-2 .4-4-.1-5.400-1.100"/></svg></i><span>오픈채팅</span></a></nav>
@@ -269,71 +267,64 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&qu
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const pic=w=>`<img src="${esc(w.img)}" alt="${esc(w.title)} 표지" loading="lazy" onerror="this.parentNode.classList.add('bad')">${w.adult?'<span class="age">19</span>':''}`;
 let cur=-1,tag='전체',idle=0;
-const n=WORKS.length,step=360/n,dial=$('dial'),mod=i=>((i%n)+n)%n;
+const n=WORKS.length,dial=$('dial'),mod=i=>((i%n)+n)%n;
 WORKS.forEach(w=>{const i=new Image();i.src=w.img});
+/* ───── 캐모마일 꽃밭: 한 송이가 작품 하나 ───── */
+const GAP=24,FH=150,rnd=i=>{const x=Math.sin(i*127.1+11.7)*43758.5;return x-Math.floor(x)};
 dial.setAttribute('aria-valuemax',n);
-dial.innerHTML='<svg viewBox="0 0 400 400" aria-hidden="true"><g>'+WORKS.map((w,i)=>`<g transform="rotate(${i*step} 200 200)"><ellipse class="petal" cx="200" cy="96" rx="${Math.min(40,450/n)}" ry="78"/></g>`).join('')+`</g><circle cx="200" cy="200" r="66" fill="var(--yolk)"/><text id="num" x="200" y="221" font-size="62"></text></svg>`;
-const petals=[...dial.querySelectorAll('.petal')];
+dial.innerHTML=`<svg viewBox="0 0 ${n*GAP} ${FH}" aria-hidden="true">`+WORKS.map((w,i)=>`<g class="fl"><path class="stem"/><path class="leaf"/><g class="head"><g class="face">${Array.from({length:13},(_,k)=>`<ellipse class="petal" cx="0" cy="-7.4" rx="2.1" ry="4.900" transform="rotate(${k*360/13+rnd(i)*20})"/>`).join('')}<circle class="yolk" r="3.900"/></g></g></g>`).join('')+'</svg>';
+const F=[...dial.querySelectorAll('.fl')].map((g,i)=>({g,stem:g.children[0],leaf:g.children[1],head:g.children[2],x:(i+.5)*GAP+(rnd(i+40)-.5)*7,h:44+rnd(i+2)*64,ph:rnd(i+9)*6.3,k:46+rnd(i+3)*26,a:0,v:0,up:0}));
+function pose(f,i){const H=f.h+f.up*20,b=f.a,tx=f.x+Math.sin(b)*H,ty=FH-Math.cos(b)*H,mx=f.x+Math.sin(b*.25)*H*.55,my=FH-H*.55;
+ f.stem.setAttribute('d',`M${f.x.toFixed(1)} ${FH+2}Q${mx.toFixed(1)} ${my.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}`);
+ const lx=(f.x+mx)/2,ly=FH-H*.3,d=i%2?1:-1;
+ f.leaf.setAttribute('d',`M${lx.toFixed(1)} ${ly.toFixed(1)}q${d*5} -3 ${d*9} -10m${-d*5} 6q${d*4} 0 ${d*8} -2m${-d*10} 0q${d*1} -4 ${d*1} -8`);
+ f.head.setAttribute('transform',`translate(${tx.toFixed(1)} ${ty.toFixed(1)}) rotate(${(b*70).toFixed(1)}) scale(${(1+f.up*.55).toFixed(3)})`)}
 function pick(i){if(i===cur)return;cur=i;idle=0;const w=WORKS[i];
- $('hc').className='cover';$('hc').innerHTML=pic(w);$('ht').textContent=w.title;$('hl').textContent=w.line;
+ $('hc').innerHTML=pic(w);$('ht').textContent=w.title;$('hl').textContent=w.line;
  [$('hc'),$('ht')].forEach(e=>{e.classList.remove('tick');void e.offsetWidth;e.classList.add('tick')});
- petals.forEach((p,k)=>p.classList.toggle('on',k===i));$('num').textContent=i+1;
- dial.setAttribute('aria-valuenow',i+1);dial.setAttribute('aria-valuetext',w.title)}
-/* 꽃 훑기: 마우스를 올려 움직이거나 손가락으로 문지르면 지나간 꽃잎마다 작품이 바뀜 */
-function flick(k,dir){const p=petals[k];if(p.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)
- p.animate([{transform:`rotate(${dir*11}deg) scale(1.12)`},{transform:`rotate(${-dir*5}deg) scale(1.08)`,offset:.45},{transform:k===cur?'scale(1.12)':'none'}],{duration:260,easing:'ease-out'})}
-function go(to){let d=to-cur;d-=n*Math.round(d/n);if(!d)return;const dir=Math.sign(d),from=cur;pick(to);
- for(let i=1;i<=Math.abs(d);i++)flick(mod(from+dir*i),dir)}
-function scrub(e){const r=dial.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,h=Math.hypot(x,y)/r.width;
- if(h<.15||(h>.54&&e.pointerType==='mouse'))return; /* 가운데와 바깥은 무시 */
- const was=cur;go(mod(Math.round((Math.atan2(y,x)*180/Math.PI+90)/step)));
- if(was!==cur&&e.pointerType!=='mouse'&&navigator.vibrate)try{navigator.vibrate(7)}catch(_){}}
-dial.onpointerenter=dial.onpointermove=dial.onpointerdown=scrub;
+ F.forEach((f,k)=>f.g.classList.toggle('on',k===i));
+ dial.setAttribute('aria-valuenow',i+1);dial.setAttribute('aria-valuetext',w.title);wake()}
+/* 바람: 마우스를 움직인 만큼 줄기가 눕고, 스친 꽃은 더 크게 흔들림 */
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),topEl=document.querySelector('.top'),artEl=document.querySelector('.art');
+let wind=0,raf=0,t0=0,seen=true;
+function frame(t){raf=0;const still=calm.matches,dt=Math.min(.033,(t-t0)/1000||.016);t0=t;wind*=Math.exp(-dt*2.2);
+ F.forEach((f,i)=>{f.up+=((i===cur?1:0)-f.up)*(still?1:Math.min(1,dt*9));
+  if(!still){const air=wind*(1+.35*Math.sin(t/170+f.ph))+.16*Math.sin(t/1500-f.x/90)+.05*Math.sin(t/520+f.ph);
+   f.v+=(-f.k*f.a-3.600*f.v+air*21)*dt;f.a=Math.max(-.95,Math.min(.95,f.a+f.v*dt))}
+  pose(f,i)});
+ if(seen&&!still&&!document.hidden)raf=requestAnimationFrame(frame)}
+function wake(){if(!raf)raf=requestAnimationFrame(frame)}
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)wake()}).observe(topEl);
+document.addEventListener('visibilitychange',wake);
+function go(to){if(to===cur)return;let d=to-cur;d-=n*Math.round(d/n);pick(to);F[to].v+=Math.sign(d)*2.6}
+const GUST=450; /* 그림 위를 이만큼(px) 빠르게 휘저으면 다음 작품. 클수록 덜 민감 */
+let last=null,sum=0,cool=0;
+topEl.addEventListener('pointermove',e=>{const p=last;last={x:e.clientX,t:e.timeStamp};
+ if($('dlg').open||!p||e.timeStamp-p.t>140){sum=0;return}
+ const dx=e.clientX-p.x,sp=dx/Math.max(4,e.timeStamp-p.t),d=Math.sign(dx);if(!d)return;
+ wind=Math.max(-1.5,Math.min(1.5,wind+dx*.0034));
+ if(e.target.closest('.dial')){cool=e.timeStamp+1800;sum=0;return} /* 꽃에서 고른 직후엔 바람으로 바뀌지 않음 */
+ const r=artEl.getBoundingClientRect(),over=e.clientX>r.left+r.width*.18&&e.clientY<r.bottom&&!e.target.closest('button,a');
+ if(!over||Math.abs(sp)<.45){sum*=.9;return}
+ sum=Math.sign(sum)===d||!sum?sum+dx:sum*.6+dx;
+ if(Math.abs(sum)>(e.pointerType==='mouse'?GUST:120)&&e.timeStamp>cool){cool=e.timeStamp+800;sum=0;go(mod(cur+d))}
+},{passive:true});
+topEl.addEventListener('pointerleave',()=>{last=null;sum=0});
+/* 꽃밭을 훑으면 스친 꽃의 작품으로 드르륵 */
+let bx=null;
+function scrub(e){const r=dial.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*n*GAP,dx=bx===null?0:x-bx;bx=x;
+ F.forEach(f=>{const q=(f.x-x)/20;f.v+=Math.max(-1.6,Math.min(1.6,dx*.09))*Math.exp(-q*q)*2});
+ const to=Math.max(0,Math.min(n-1,Math.floor(x/GAP)));if(to===cur)return;pick(to);
+ if(e.pointerType!=='mouse'&&navigator.vibrate)try{navigator.vibrate(7)}catch(_){}}
+dial.onpointerenter=dial.onpointermove=dial.onpointerdown=scrub;dial.onpointerleave=()=>{bx=null};
 dial.onclick=e=>{if(e.pointerType==='mouse')open_(WORKS[cur])};
-let wh=0;dial.addEventListener('wheel',e=>{e.preventDefault();wh+=e.deltaY||e.deltaX;if(Math.abs(wh)>=40){go(mod(cur+Math.sign(wh)));wh=0}},{passive:false});
+let wh=0;dial.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<Math.abs(e.deltaY))return;e.preventDefault();wh+=e.deltaX;if(Math.abs(wh)>=40){go(mod(cur+Math.sign(wh)));wh=0}},{passive:false});
 dial.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();go(mod(cur+d))}else if(e.key==='Enter'){open_(WORKS[cur])}};
 /* 자동 넘김: 5초마다 다음 작품. 보고 있거나 고르는 중에는 멈춤 */
-const AUTO=5000;const hero=document.querySelector('.hero');
+const AUTO=5000,hero=document.querySelector('.hero');
 setInterval(()=>{
- if(document.hidden||$('dlg').open||matchMedia('(prefers-reduced-motion:reduce)').matches||dial.matches(':hover,:focus-visible')||hero.matches(':has(button:hover,button:focus-visible)')){idle=0;return}
+ if(document.hidden||$('dlg').open||calm.matches||dial.matches(':hover,:focus-visible')||hero.matches(':has(button:hover,button:focus-visible)')){idle=0;return}
  if((idle+=250)>=AUTO){idle=0;go(mod(cur+1))}},250);
-/* 바람: 첫 화면에서 마우스를 움직이면 꽃이 흔들리고 꽃잎이 날림. 그림 위를 크게 휘저으면 작품이 바뀜 */
-const GUST=450; /* 이만큼(px) 빠르게 휘저으면 다음 작품. 클수록 덜 민감 */
-(()=>{const top=document.querySelector('.top'),art=document.querySelector('.art'),cv=$('wind'),cx=cv.getContext('2d'),svg=dial.firstChild,
- calm=matchMedia('(prefers-reduced-motion:reduce)');let wind=0,th=0,v=0,run=0,last=null,sum=0,cool=0,bits=[],W=0,H=0,t0=0,born=0;
- svg.style.transformOrigin='50% 120%';
- function size(){const r=top.getBoundingClientRect(),q=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*q;cv.height=H*q;cx.setTransform(q,0,0,q,0,0)}
- addEventListener('resize',size);size();
- function petal(x,y,d,p){if(bits.length<34)bits.push({x,y,vx:d*(60+Math.random()*120)*p,vy:-30-Math.random()*50,r:Math.random()*6.3,w:(Math.random()-.5)*7,s:5+Math.random()*5,l:1})}
- function frame(t){const dt=Math.min(.033,(t-t0)/1000||.016);t0=t;wind*=Math.exp(-dt*2.6);
-  v+=(-70*th-5.500*v+wind*260)*dt;th+=v*dt;const soft=dial.matches(':hover')?.2:1,a=Math.max(-16,Math.min(16,th))*soft;
-  svg.style.transform=`translateX(${a*.7}px) rotate(${a}deg)`;
-  petals.forEach((p,i)=>p.style.rotate=(Math.sin(t/85+i*1.7)*Math.min(5,Math.abs(wind)*6+Math.abs(v)*.03)*soft).toFixed(2)+'deg');
-  cx.clearRect(0,0,W,H);
-  bits=bits.filter(b=>{b.vx+=(wind*420-b.vx)*dt*1.4;b.vy+=(46-b.vy)*dt*1.1;b.x+=b.vx*dt;b.y+=(b.vy+Math.sin(t/260+b.r)*22)*dt;b.r+=b.w*dt;b.l-=dt/3.4;
-   if(b.l<=0||b.x<-20||b.x>W+20||b.y>H+20)return false;
-   cx.save();cx.translate(b.x,b.y);cx.rotate(b.r);cx.scale(1,.42+.25*Math.sin(t/200+b.s));cx.globalAlpha=Math.min(1,b.l*2.5);
-   cx.beginPath();cx.ellipse(0,0,b.s*1.5,b.s*.8,0,0,6.3);cx.fillStyle='#fbf3e4';cx.fill();cx.strokeStyle='#b5aa9b';cx.lineWidth=.9;cx.stroke();cx.restore();return true});
-  if(bits.length||Math.abs(wind)>.01||Math.abs(th)>.05||Math.abs(v)>.3)requestAnimationFrame(frame);
-  else{run=0;svg.style.transform='';petals.forEach(p=>p.style.rotate='')}}
- top.addEventListener('pointermove',e=>{if(calm.matches||$('dlg').open)return;const p=last;last={x:e.clientX,y:e.clientY,t:e.timeStamp};
-  if(!p||e.timeStamp-p.t>140){sum=0;return}
-  const dx=e.clientX-p.x,dt=Math.max(4,e.timeStamp-p.t),sp=dx/dt,d=Math.sign(dx);if(!d)return;
-  wind=Math.max(-1.6,Math.min(1.6,wind+dx*.0045));
-  if(!run){run=1;t0=performance.now();requestAnimationFrame(frame)}
-  const b=dial.getBoundingClientRect(),o=top.getBoundingClientRect();
-  if(Math.abs(sp)>.7&&e.timeStamp-born>70){born=e.timeStamp;petal(b.left-o.left+b.width*Math.random(),b.top-o.top+b.height*Math.random(),d,1);
-   if(Math.abs(sp)>1.6)petal(e.clientX-o.left,e.clientY-o.top,d,.7)}
-  if(e.target.closest('.dial')){cool=e.timeStamp+1800;sum=0;return} /* 꽃에서 고른 직후엔 바람으로 바뀌지 않음 */
-  const r=art.getBoundingClientRect(),over=e.clientX>r.left+r.width*.18&&e.clientY<r.bottom&&!e.target.closest('button,a,.dial');
-  if(!over||Math.abs(sp)<.45){sum*=.9;return}
-  sum=Math.sign(sum)===d||!sum?sum+dx:sum*.6+dx; /* 좌우로 흔들어도 바람이 쌓임 */
-  if(Math.abs(sum)>(e.pointerType==='mouse'?GUST:120)&&e.timeStamp>cool){cool=e.timeStamp+800;sum=0;go(mod(cur+d));
-   for(let i=0;i<9;i++)petal(b.left-o.left+b.width*Math.random(),b.top-o.top+b.height*Math.random(),d,1.6);
-   [$('hc'),document.querySelector('.txt')].forEach(x=>{$('ht').classList.remove('tick');x.classList.remove('tick','gust');x.style.setProperty('--d',d);void x.offsetWidth;x.classList.add('gust')})}
- },{passive:true});
- top.addEventListener('pointerleave',()=>{last=null;sum=0});
-})();
 /* 밤하늘 별 */
 (()=>{const cs=document.querySelectorAll('#sky canvas');let w0=0;
  function draw(){const w=innerWidth,h=Math.max(innerHeight,screen.height||0),q=Math.min(2,devicePixelRatio||1);if(w===w0)return;w0=w;
